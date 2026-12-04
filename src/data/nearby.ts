@@ -295,7 +295,7 @@ export const places: Place[] = [
     },
   },
   {
-    slug: 'estacion-colonia', localName: 'Antigua Estación de Ferrocarril Colonia', address: 'Entorno del puerto y la terminal de ómnibus',
+    slug: 'estacion-colonia', localName: 'Antigua Estación de Ferrocarril Colonia', address: 'Odriozola, junto a la terminal fluvial',
     minutes: '10–20', visit: 'exterior', source: 'https://www.gub.uy/ministerio-educacion-cultura/sites/ministerio-educacion-cultura/files/2025-02/EC%20-%20RRCC%20-%20Atlas%20digital.pdf#page=38', imageFile: 'Estación Colonia 03.jpg',
     guides: {
       es: guide('Antigua estación de Colonia', 'La vieja estación recuerda el enlace ferroviario de la ciudad portuaria. La fachada y las antiguas siglas del Ferrocarril Central permiten reconocer este edificio entre las terminales actuales.', 'Busca la estación desde el entorno peatonal de la terminal de ómnibus y del puerto.', 'Mira el cartel y la relación entre el edificio bajo y el antiguo andén.', 'Desde la vía pública, encuadra la fachada con el rótulo.', 'La parada se hace desde el exterior. Para viajar, sigue la señalización de buses o ferris.'),
@@ -306,7 +306,7 @@ export const places: Place[] = [
     },
   },
   {
-    slug: 'plazoleta-san-martin', localName: 'Plazoleta José de San Martín', address: 'Plaza San Martín, Colonia del Sacramento',
+    slug: 'plazoleta-san-martin', localName: 'Plazoleta José de San Martín', address: 'Paseo de San Gabriel, entre General Flores y Del Colegio',
     minutes: '10–20', visit: 'waterfront', source: 'https://www.gub.uy/ministerio-educacion-cultura/sites/ministerio-educacion-cultura/files/documentos/noticias/Catalogo-Espacios_2024-EC_SIC_0.pdf#page=97', imageFile: 'Plaza San Martín 4.jpg',
     guides: {
       es: guide('Plazoleta San Martín', 'La plazoleta dedicada a José de San Martín es un espacio público con reconocimiento patrimonial departamental. El entorno abierto permite ver el monumento y la escala de la plaza desde varios accesos.', 'Sal del Barrio Histórico hacia el centro y orienta el tramo final con el mapa de Plaza San Martín.', 'Localiza el monumento y recorre el perímetro para ver cómo cambia el encuadre.', 'Toma el monumento desde una esquina de la plaza para incluir su contexto.', 'Haz la parada al pasar entre el centro y el casco histórico. Deja despejados los senderos.'),
@@ -328,7 +328,7 @@ export const places: Place[] = [
     },
   },
   {
-    slug: 'plaza-de-los-fundadores', localName: 'Plaza de los Fundadores Nueva Helvecia', address: 'Centro de Nueva Helvecia', locality: 'Nueva Helvecia, Colonia',
+    slug: 'plaza-de-los-fundadores', localName: 'Plaza de los Fundadores Nueva Helvecia', address: '18 de Julio y Treinta y Tres, Nueva Helvecia', locality: 'Nueva Helvecia, Colonia',
     minutes: '20–35', visit: 'regional-public', source: 'https://www.colonia.gub.uy/turismo/unaCiudad.php?x=b1d5781111d84f7b3fe45a0852e59758cd7a87e5', imageFile: 'Plaza de los Fundadores de Nueva Helvecia.jpg',
     guides: {
       es: guide('Plaza de los Fundadores', 'La plaza de Nueva Helvecia conmemora a los fundadores de la colonia de inmigrantes europeos. El monumento es una forma de comenzar la lectura de la historia local antes de seguir por el centro.', 'Desde Colonia del Sacramento sal por Ruta 1 y toma el acceso a Nueva Helvecia. Ve al centro.', 'Acércate al monumento para leer la inscripción y luego recorre los senderos del espacio público.', 'Desde un sendero lateral incluye el monumento y el arbolado en la misma imagen.', 'Se puede combinar con el Museo Archivo Regional de Nueva Helvecia en la misma salida.'),
@@ -385,7 +385,7 @@ export const places: Place[] = [
 ];
 
 export function mapLink(place: Place) {
-  const query = [place.localName, place.address, (place.locality ?? 'Colonia del Sacramento') + ', Uruguay'].join(', ');
+  const query = [place.localName, place.address, place.locality ?? 'Colonia del Sacramento', 'Uruguay'].join(', ');
   return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(query);
 }
 

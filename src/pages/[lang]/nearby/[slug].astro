@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import NearbyList from '../../../components/NearbyList.astro';
 import { languagesList } from '../../../i18n/ui';
 import { mapLink, photoSource, places, ticketSource, type Locale } from '../../../data/nearby';
+import { companion, editorialLabels, extraHistory, extraObservation, localManagement } from '../../../data/nearby-editorial';
 import { labels, museumDays } from '../../../data/nearby-labels';
 
 export function getStaticPaths() {
@@ -16,6 +17,15 @@ const { lang, place } = Astro.props as { lang: Locale; place: (typeof places)[nu
 const copy = labels[lang];
 const guide = place.guides[lang];
 const map = mapLink(place);
+const editorial = editorialLabels[lang];
+const direction = new URL('https://www.google.com/maps/dir/?api=1');
+direction.searchParams.set('destination', new URL(map).searchParams.get('query') ?? place.localName);
+const next = places.find((candidate) => candidate.slug === companion[place.slug]);
+const nextUrl = next && `/${lang}/nearby/${next.slug}/`;
+const nextTitle = next?.guides[lang].title;
+const history = extraHistory(place.slug, lang);
+const detailObservation = extraObservation(place.slug, lang);
+const oversight = localManagement(place.slug, lang);
 const image = `/images/nearby/${place.slug}.webp`;
 const isMuseum = ['house', 'spanish', 'archive', 'paleo', 'museum'].includes(place.visit);
 const publicSpace = ['street', 'waterfront', 'regional-public'].includes(place.visit);
@@ -76,7 +86,7 @@ const schema = {
       <div class="grid lg:grid-cols-2 gap-8 items-center mt-5">
         <div>
           <h1 class="font-display text-4xl md:text-5xl font-semibold">{guide.title}</h1>
-          <p class="my-5 text-lg" style="color: var(--text-secondary);">{guide.overview}</p>
+          <p class="my-5 text-lg" style="color: var(--text-secondary);">{place.address}</p>
           <p class="mb-3">{hours}</p>
           <a href={map} class="font-semibold underline underline-offset-4">{copy.map}</a>
         </div>
@@ -89,27 +99,34 @@ const schema = {
   </section>
   <div class="max-w-6xl mx-auto px-4 py-12 grid lg:grid-cols-[2fr_1fr] gap-10 items-start">
     <div class="space-y-9">
-      <section>
-        <h2 class="font-display text-2xl font-semibold mb-3">{copy.about}</h2>
-        {management ? <><h3 class="font-semibold mb-2">{copy.management}</h3><p>{management}</p></> : <p>{guide.overview}</p>}
+      <section id="about-place" class="rounded-2xl border p-6" style="background: var(--card-bg); border-color: var(--border-color);">
+        <h2 class="font-display text-2xl font-semibold mb-3">{`${editorial.about}${lang === 'zh' ? '' : ' '}${guide.title}`}</h2>
+        {(oversight || management) && <p class="font-semibold mb-3">{oversight?.text ?? management}</p>}
+        <p>{guide.overview}</p>
+        {history && <p class="mt-3">{history}</p>}
+        <a class="inline-block mt-3 underline underline-offset-4" href={oversight?.source ?? place.source}>{editorial.managementSource}</a>
       </section>
-      <section>
+      <section class="rounded-2xl border p-6" style="background: var(--card-bg); border-color: var(--border-color);">
         <h2 class="font-display text-2xl font-semibold mb-3">{copy.highlights}</h2>
-        <p>{guide.observation}</p>
+        <p class="mb-3">{guide.observation}</p>
+        <p>{detailObservation}</p>
       </section>
       <section>
         <h2 class="font-display text-2xl font-semibold mb-3">{copy.arrival}</h2>
         <p>{guide.arrival}</p>
+        <p class="mt-3">{place.address}</p>
+        <a href={direction.href} class="inline-block mt-3 underline underline-offset-4">{editorial.directions}</a>
       </section>
       <section>
         <h2 class="font-display text-2xl font-semibold mb-3">{copy.route}</h2>
         <ol class="list-decimal pl-6 space-y-2">
           <li>{guide.arrival}</li>
-          <li>{guide.observation}</li>
+          <li>{detailObservation}</li>
           <li>{guide.photo}</li>
+          {nextUrl && <li>{editorial.routeNext} · <a class="underline underline-offset-4" href={nextUrl}>{nextTitle}</a></li>}
         </ol>
       </section>
-      {[[copy.tips, guide.tip], [copy.photos, guide.photo], [copy.lodging, place.locality ? copy.stayRegional : copy.stay]].map(([title, body]) => (
+      {[[editorial.before, guide.tip], [copy.photos, guide.photo], [copy.lodging, place.locality ? copy.stayRegional : copy.stay]].map(([title, body]) => (
         <section>
           <h2 class="font-display text-2xl font-semibold mb-3">{title}</h2>
           <p>{body}</p>
@@ -127,6 +144,10 @@ const schema = {
             <p class="mt-2">{answer}</p>
           </details>
         ))}
+        {nextUrl && <details class="border-b py-3" style="border-color: var(--border-color);">
+          <summary class="cursor-pointer font-semibold">{editorial.faqNext}</summary>
+          <p class="mt-2"><a class="underline underline-offset-4" href={nextUrl}>{nextTitle}</a></p>
+        </details>}
       </section>
     </div>
     <aside class="rounded-2xl border p-6" style="background: var(--card-bg); border-color: var(--border-color);">
@@ -139,7 +160,7 @@ const schema = {
           </div>
         ))}
       </dl>
-      <a class="inline-block mt-5 underline underline-offset-4" href={map}>{copy.map}</a>
+      <a class="inline-block mt-5 underline underline-offset-4" href={direction.href}>{editorial.directions}</a>
       <a class="block mt-3 underline underline-offset-4" href={place.source}>{copy.source}</a>
       {isMuseum && <a class="block mt-3 underline underline-offset-4" href={ticketSource}>{copy.admission}</a>}
     </aside>
