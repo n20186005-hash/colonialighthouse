@@ -1,0 +1,140 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import NearbyList from '../../../components/NearbyList.astro';
+import { languagesList } from '../../../i18n/ui';
+import { mapLink, photoSource, places, ticketSource, type Locale } from '../../../data/nearby';
+import { labels, museumDays } from '../../../data/nearby-labels';
+
+export function getStaticPaths() {
+  return languagesList.flatMap((lang) => places.map((place) => ({
+    params: { lang, slug: place.slug },
+    props: { lang, place },
+  })));
+}
+
+const { lang, place } = Astro.props as { lang: Locale; place: (typeof places)[number] };
+const copy = labels[lang];
+const guide = place.guides[lang];
+const map = mapLink(place);
+const image = `/images/nearby/${place.slug}.webp`;
+const isMuseum = ['house', 'spanish', 'archive', 'paleo', 'museum'].includes(place.visit);
+const publicSpace = ['street', 'waterfront', 'regional-public'].includes(place.visit);
+const schedule = museumDays[lang];
+const hours = publicSpace ? copy.publicAccess
+  : place.visit === 'church' ? copy.churchHours
+  : place.visit === 'park' ? copy.parkHours
+  : place.visit === 'sport' || place.visit === 'bullring' ? copy.eventHours
+  : place.visit === 'events' ? copy.culturalHours
+  : place.visit === 'heritage-site' ? copy.siteAccess
+  : place.visit === 'museum' ? copy.museumHours
+  : place.visit === 'paleo' ? `${schedule.paleo}. ${copy.museumHours}`
+  : `${schedule[place.visit as 'house' | 'spanish' | 'archive']} · 11:30–16:30. ${copy.museumHours}`;
+const admission = isMuseum ? copy.pass : publicSpace ? copy.free
+  : place.visit === 'park' ? copy.parkAdmission
+  : place.visit === 'church' ? copy.churchAdmission
+  : place.visit === 'heritage-site' ? copy.siteAccess : copy.culturalAdmission;
+const management = isMuseum ? copy.museumManagement
+  : place.visit === 'park' ? copy.parkManagement
+  : place.visit === 'sport' ? copy.sportManagement
+  : place.visit === 'bullring' ? copy.bullringManagement
+  : place.visit === 'church' ? copy.churchManagement
+  : place.visit === 'events' ? copy.culturalManagement
+  : place.visit === 'heritage-site' ? copy.siteManagement
+  : place.visit === 'street' ? copy.cityManagement : undefined;
+const questions = [
+  [place.locality ? copy.arrival : copy.qArrival, guide.arrival], [copy.qAccess, admission], [copy.qLook, guide.observation],
+  [copy.qPhoto, guide.photo], [copy.qPlan, guide.tip],
+];
+const details = [
+  [copy.address, place.address], [copy.duration, `${place.minutes} ${copy.minutes}`],
+  [copy.hours, hours], [copy.admission, admission],
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristAttraction',
+  name: guide.title,
+  alternateName: place.localName,
+  description: guide.overview,
+  image: new URL(image, Astro.site).href,
+  address: { '@type': 'PostalAddress', streetAddress: place.address, addressLocality: place.locality ?? 'Colonia del Sacramento', addressCountry: 'UY' },
+  hasMap: map,
+};
+---
+<BaseLayout title={`${guide.title} | ${place.locality ?? 'Colonia del Sacramento'}`} description={guide.overview} path={`nearby/${place.slug}`} image={image} imageAlt={guide.title}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <section class="section-padding" style="background: var(--bg-secondary);">
+    <div class="max-w-6xl mx-auto px-4">
+      <a href={`/${lang}/nearby/`} class="underline underline-offset-4">{copy.nearby}</a>
+      <div class="grid lg:grid-cols-2 gap-8 items-center mt-5">
+        <div>
+          <h1 class="font-display text-4xl md:text-5xl font-semibold">{guide.title}</h1>
+          <p class="my-5 text-lg" style="color: var(--text-secondary);">{guide.overview}</p>
+          <p class="mb-3">{hours}</p>
+          <a href={map} class="font-semibold underline underline-offset-4">{copy.map}</a>
+        </div>
+        <figure>
+          <img src={image} alt={guide.title} width="1440" height="960" fetchpriority="high" class="w-full h-auto max-h-[29rem] object-contain rounded-2xl" />
+          <figcaption class="mt-2 text-sm"><a href={photoSource(place)} class="underline">{copy.credit}{place.photographer && ` · ${place.photographer}`}</a></figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+  <div class="max-w-6xl mx-auto px-4 py-12 grid lg:grid-cols-[2fr_1fr] gap-10 items-start">
+    <div class="space-y-9">
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{copy.about}</h2>
+        {management ? <><h3 class="font-semibold mb-2">{copy.management}</h3><p>{management}</p></> : <p>{guide.overview}</p>}
+      </section>
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{copy.highlights}</h2>
+        <p>{guide.observation}</p>
+      </section>
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{copy.arrival}</h2>
+        <p>{guide.arrival}</p>
+      </section>
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{copy.route}</h2>
+        <ol class="list-decimal pl-6 space-y-2">
+          <li>{guide.arrival}</li>
+          <li>{guide.observation}</li>
+          <li>{guide.photo}</li>
+        </ol>
+      </section>
+      {[[copy.tips, guide.tip], [copy.photos, guide.photo], [copy.lodging, place.locality ? copy.stayRegional : copy.stay]].map(([title, body]) => (
+        <section>
+          <h2 class="font-display text-2xl font-semibold mb-3">{title}</h2>
+          <p>{body}</p>
+        </section>
+      ))}
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{copy.reviews}</h2>
+        <a class="underline underline-offset-4" href={map}>{copy.readReviews}</a>
+      </section>
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{copy.faq}</h2>
+        {questions.map(([question, answer]) => (
+          <details class="border-b py-3" style="border-color: var(--border-color);">
+            <summary class="cursor-pointer font-semibold">{question}</summary>
+            <p class="mt-2">{answer}</p>
+          </details>
+        ))}
+      </section>
+    </div>
+    <aside class="rounded-2xl border p-6" style="background: var(--card-bg); border-color: var(--border-color);">
+      <h2 class="font-display text-2xl font-semibold mb-4">{copy.basics}</h2>
+      <dl class="space-y-4">
+        {details.map(([term, definition]) => (
+          <div>
+            <dt class="font-semibold">{term}</dt>
+            <dd>{definition}</dd>
+          </div>
+        ))}
+      </dl>
+      <a class="inline-block mt-5 underline underline-offset-4" href={map}>{copy.map}</a>
+      <a class="block mt-3 underline underline-offset-4" href={place.source}>{copy.source}</a>
+      {isMuseum && <a class="block mt-3 underline underline-offset-4" href={ticketSource}>{copy.admission}</a>}
+    </aside>
+  </div>
+  <NearbyList exclude={place.slug} />
+</BaseLayout>

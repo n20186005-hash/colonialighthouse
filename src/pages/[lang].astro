@@ -15,6 +15,7 @@ import Reviews from '../components/Reviews.astro';
 import MapEmbed from '../components/MapEmbed.astro';
 import FAQ from '../components/FAQ.astro';
 import SourcesSection from '../components/SourcesSection.astro';
+import NearbyList from '../components/NearbyList.astro';
 import { getI18n, languagesList } from '../i18n/ui';
 
 export function getStaticPaths() {
@@ -39,5 +40,6 @@ const { messages } = getI18n(Astro.url);
   <Reviews />
   <MapEmbed />
   <FAQ />
+  <NearbyList />
   <SourcesSection />
 </BaseLayout>

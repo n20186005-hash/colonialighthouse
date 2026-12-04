@@ -10,9 +10,12 @@ interface Props {
   description: string;
   path?: string;
   noindex?: boolean;
+  image?: string;
+  imageAlt?: string;
 }
 
-const { title, description, path = '', noindex = false } = Astro.props;
+const { title, description, path = '', noindex = false, image = '/images/hero.jpg', imageAlt = 'Colonia del Sacramento Lighthouse in Colonia del Sacramento, Uruguay' } = Astro.props;
+const socialImage = new URL(image, Astro.site).href;
 const lang = getLangFromUrl(Astro.url);
 const htmlLang = htmlLangAttr(lang);
 const alts = buildAlternates(path);
@@ -46,9 +49,9 @@ const entityLd = showEntity ? [attractionJsonLd(), breadcrumbJsonLd()] : [];
     <meta property="og:locale" content={ogLocale[lang] ?? lang} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <meta property="og:image" content="https://colonialighthouse.com/images/hero.jpg" />
-    <meta property="og:image:alt" content="Colonia del Sacramento Lighthouse in Colonia del Sacramento, Uruguay" />
-    <meta name="twitter:image" content="https://colonialighthouse.com/images/hero.jpg" />
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:alt" content={imageAlt} />
+    <meta name="twitter:image" content={socialImage} />
 
     <link rel="manifest" href="/site.webmanifest" />
     <meta name="theme-color" content="#234830" />

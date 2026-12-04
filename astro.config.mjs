@@ -18,6 +18,8 @@ export default defineConfig({
   },
   integrations: [
     sitemap({
+      filter: (url) => !['/', '/404/'].includes(new URL(url).pathname)
+        && !/\/(cookie-settings|privacy-policy|terms-of-service)\/?$/.test(new URL(url).pathname),
       i18n: {
         defaultLocale: 'es',
         locales: { es: 'es', en: 'en', zh: 'zh', gn: 'gn', pt: 'pt-BR' },

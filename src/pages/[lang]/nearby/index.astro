@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import NearbyList from '../../../components/NearbyList.astro';
+import { languagesList } from '../../../i18n/ui';
+import { labels } from '../../../data/nearby-labels';
+import type { Locale } from '../../../data/nearby';
+
+export function getStaticPaths() {
+  return languagesList.map((lang) => ({ params: { lang } }));
+}
+
+const { lang } = Astro.params as { lang: Locale };
+const copy = labels[lang];
+---
+<BaseLayout title={`${copy.nearby} | Colonia del Sacramento`} description={copy.intro} path="nearby">
+  <NearbyList directory />
+</BaseLayout>
