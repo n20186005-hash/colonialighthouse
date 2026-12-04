@@ -69,9 +69,9 @@ export const labels = {
 } satisfies Record<Locale, Record<string, string>>;
 
 export const museumDays = {
-  es: { paleo: 'Miércoles y jueves', house: 'Lunes, miércoles, jueves y sábado', spanish: 'Lunes, miércoles y viernes', archive: 'Lunes a viernes' },
-  en: { paleo: 'Wednesday and Thursday', house: 'Monday, Wednesday, Thursday and Saturday', spanish: 'Monday, Wednesday and Friday', archive: 'Monday to Friday' },
-  zh: { paleo: '周三、周四', house: '周一、周三、周四、周六', spanish: '周一、周三、周五', archive: '周一至周五' },
-  gn: { paleo: 'Ararundy ha arapo', house: 'Arakõi, ararundy, arapo ha arapokõi', spanish: 'Arakõi, ararundy ha arapoteĩ', archive: 'Arakõi guive arapoteĩ peve' },
-  pt: { paleo: 'Quarta e quinta', house: 'Segunda, quarta, quinta e sábado', spanish: 'Segunda, quarta e sexta', archive: 'Segunda a sexta' },
+  es: { paleo: 'Miércoles y jueves', house: 'Lunes, miércoles, jueves y sábado', spanish: 'Lunes, miércoles y viernes', archive: 'Martes, miércoles y viernes' },
+  en: { paleo: 'Wednesday and Thursday', house: 'Monday, Wednesday, Thursday and Saturday', spanish: 'Monday, Wednesday and Friday', archive: 'Tuesday, Wednesday and Friday' },
+  zh: { paleo: '周三、周四', house: '周一、周三、周四、周六', spanish: '周一、周三、周五', archive: '周二、周三、周五' },
+  gn: { paleo: 'Ararundy ha arapo', house: 'Arakõi, ararundy, arapo ha arapokõi', spanish: 'Arakõi, ararundy ha arapoteĩ', archive: 'Araapy, ararundy ha arapoteĩ' },
+  pt: { paleo: 'Quarta e quinta', house: 'Segunda, quarta, quinta e sábado', spanish: 'Segunda, quarta e sexta', archive: 'Terça, quarta e sexta' },
 } satisfies Record<Locale, { house: string; spanish: string; archive: string; paleo: string }>;
