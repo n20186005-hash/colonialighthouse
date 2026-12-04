@@ -2,6 +2,8 @@ import type { Locale } from './nearby';
 
 export const labels = {
   es: {
+    city: 'Colonia del Sacramento', dayTrips: 'Excursiones por el departamento de Colonia',
+    origamiHours: 'Martes a viernes 15:00–18:00. Sábado y domingo 11:00–13:00 y 15:00–19:00.', origamiAdmission: 'Entrada general de 100 UYU según el museo. Menores de 12 años, entrada libre.', origamiManagement: 'Museo del Origami.', marinaHours: 'Consulta a la ANP el acceso a los muelles.', marinaAdmission: 'La ANP publica las tarifas y servicios para embarcaciones.', exterior: 'Vista desde la vía pública.',
     eventHours: 'Consulta el horario en el programa de visitas y actividades.', bullringManagement: 'Intendencia de Colonia, responsable de la recuperación de la Plaza de Toros.',
     siteAccess: 'Consulta las novedades del centro de visitantes antes de ir.', siteManagement: 'El Ministerio de Turismo y la Intendencia de Colonia coordinan la renovación interpretativa con el Municipio de Carmelo y otras entidades patrimoniales.', stayRegional: 'Si quieres visitar el sitio por la mañana, alojarte en la zona reduce el traslado desde Colonia del Sacramento.',
     churchHours: 'La parroquia informa el horario del templo.', churchAdmission: 'Consulta a la parroquia para la visita interior.', churchManagement: 'Parroquia del Santísimo Sacramento, Diócesis de Mercedes.', parkHours: 'Jueves a domingo, turnos guiados a las 10:00 y 14:30 con reserva.', parkAdmission: 'La Presidencia informa 50 UYU en efectivo por persona.', parkManagement: 'Presidencia de la República Oriental del Uruguay.', sportManagement: 'Dirección de Deportes de la Intendencia de Colonia.',
@@ -13,6 +15,8 @@ export const labels = {
     stay: 'El Barrio Histórico permite volver a pie después de cenar. Para una salida temprana en ferry, busca alojamiento cerca de la terminal.', qArrival: '¿Cómo llego a pie desde el circuito del faro?', qAccess: '¿Cómo se entra y cuánto cuesta?', qLook: '¿En qué detalle me fijo durante la visita?', qPhoto: '¿Desde dónde hago la foto?', qPlan: '¿Qué debo tener en cuenta antes de ir?',
   },
   en: {
+    city: 'Colonia del Sacramento', dayTrips: 'Day trips in the Colonia Department',
+    origamiHours: 'Tuesday to Friday 15:00–18:00. Saturday and Sunday 11:00–13:00 and 15:00–19:00.', origamiAdmission: 'The museum lists UYU 100 general admission. Children under 12 enter free.', origamiManagement: 'Museo del Origami.', marinaHours: 'Check pier access with ANP.', marinaAdmission: 'ANP publishes tariffs and services for boaters.', exterior: 'View from the public street.',
     eventHours: 'Check the tour and event programme for opening hours.', bullringManagement: 'The Intendencia de Colonia led the restoration of the bullring.',
     siteAccess: 'Check visitor centre updates before leaving.', siteManagement: 'The Ministry of Tourism and Intendencia de Colonia coordinate interpretation improvements with the Municipality of Carmelo and heritage organisations.', stayRegional: 'Stay near the site for a morning visit with a shorter transfer from your accommodation.',
     churchHours: 'Check with the parish for church hours.', churchAdmission: 'Contact the parish about visitor access.', churchManagement: 'Holy Sacrament Parish, Diocese of Mercedes.', parkHours: 'Thursday to Sunday, guided tours at 10:00 and 14:30 by reservation.', parkAdmission: 'Presidencia lists UYU 50 per person in cash.', parkManagement: 'Presidency of the Oriental Republic of Uruguay.', sportManagement: 'Sports Department, Intendencia de Colonia.',
@@ -24,6 +28,8 @@ export const labels = {
     stay: 'Stay in the Historic Quarter to walk back after dinner. If you have an early ferry, look near the terminal.', qArrival: 'How do I walk here from the lighthouse area?', qAccess: 'How do I get in and what does it cost?', qLook: 'What detail should I look for?', qPhoto: 'Where should I take the photo from?', qPlan: 'What should I know before going?',
   },
   zh: {
+    city: '科洛尼亚市区', dayTrips: '科洛尼亚省一日游',
+    origamiHours: '周二至周五 15:00–18:00。周六、周日 11:00–13:00、15:00–19:00。', origamiAdmission: '馆方公布普通票价为 100 乌拉圭比索，未满 12 岁儿童免费。', origamiManagement: '由折纸博物馆运营。', marinaHours: '码头通行安排请查看乌拉圭国家港务局公告。', marinaAdmission: '乌拉圭国家港务局公布船艇泊位收费和服务。', exterior: '从公共街道观看外观。',
     eventHours: '开放时间以场馆的导览和活动排期为准。', bullringManagement: '科洛尼亚省政府负责斗牛场的修复工程。',
     siteAccess: '出发前查看访客中心的入场公告。', siteManagement: '乌拉圭旅游部、科洛尼亚省政府与卡梅洛市政府及遗产机构协作更新遗址解说。', stayRegional: '若想一早游览，住在景点所在地区可缩短当天的车程。',
     churchHours: '教堂开放时间请查看堂区公告。', churchAdmission: '入内参观请向堂区了解当日安排。', churchManagement: '至圣圣体堂区，隶属梅塞德斯教区。', parkHours: '周四至周日提供预约导览，场次为 10:00 和 14:30。', parkAdmission: '总统府公布票价为每人 50 乌拉圭比索，付当地货币现金。', parkManagement: '乌拉圭东岸共和国总统府。', sportManagement: '科洛尼亚省政府体育部门。',
@@ -35,6 +41,8 @@ export const labels = {
     stay: '住在历史街区，晚餐后可以步行回住处。若要赶早班渡轮，可选客运码头周边。', qArrival: '从灯塔一带怎样步行到达？', qAccess: '怎么进场，要买票吗？', qLook: '参观时哪个细节值得找？', qPhoto: '站在哪里拍照？', qPlan: '出发前要留意什么？',
   },
   gn: {
+    city: 'Colonia del Sacramento', dayTrips: 'Jeguata peteĩ ára Departamento de Colonia-pe',
+    origamiHours: 'Araapy guive arapoteĩ meve 15:00–18:00. Arapokõi ha arateĩ 11:00–13:00 ha 15:00–19:00.', origamiAdmission: 'Museo heʼi entrada repy 100 UYU. Mitã oguerekóva 12 ary mbovyve oike gratis.', origamiManagement: 'Museo del Origami.', marinaHours: 'Eporandu ANP-pe mbaʼéichapa ojeike muelle-pe.', marinaAdmission: 'ANP omoherakuã amarre repy ha servicio.', exterior: 'Ehecha tape opavavépe g̃uarã guive.',
     eventHours: 'Ehecha aravo umi visita ha tembiaporãme.', bullringManagement: 'Intendencia de Colonia omotenonde pe Plaza de Toros ñemyatyrõ.',
     siteAccess: 'Ehecha centro de visitantes marandu resẽ mboyve.', siteManagement: 'Ministerio de Turismo ha Intendencia de Colonia ombaʼapo Municipio de Carmelo ha patrimonio renda ndive.', stayRegional: 'Rehoséramo pyhareve, epyta tenda ypýpe ani hag̃ua ipuku nde rape.',
     churchHours: 'Ehecha parroquia marandu tupao aravo rehegua.', churchAdmission: 'Eporandu parroquia-pe mbaʼéichapa ojeike tupao ryepýpe.', churchManagement: 'Parroquia del Santísimo Sacramento, Diócesis de Mercedes.', parkHours: 'Arapo guive arateĩ meve. Guía ndive 10:00 ha 14:30-pe, reserva reheve.', parkAdmission: 'Presidencia heʼi 50 UYU, viru añeteguápe peteĩ tapicháre.', parkManagement: 'Presidencia de la República Oriental del Uruguay.', sportManagement: 'Dirección de Deportes de la Intendencia de Colonia.',
@@ -46,6 +54,8 @@ export const labels = {
     stay: 'Epytáramo Barrio Histórico-pe ikatu rejevy yvýrupi rekaru rire. Embarcación osẽramo pyhareve voi, eheka terminal ypýpe.', qArrival: 'Mbaʼéichapa aguata faro ypýgui?', qAccess: 'Mbaʼéichapa oike ha mboypa hepy?', qLook: 'Mbaʼérepa amañavaʼerã?', qPhoto: 'Moõguipa ajapo taʼanga?', qPlan: 'Mbaʼépa aikuaavaʼerã aha mboyve?',
   },
   pt: {
+    city: 'Colônia do Sacramento', dayTrips: 'Passeios de um dia pelo departamento de Colônia',
+    origamiHours: 'Terça a sexta 15h–18h. Sábado e domingo 11h–13h e 15h–19h.', origamiAdmission: 'O museu informa ingresso geral de 100 UYU. Menores de 12 anos entram gratuitamente.', origamiManagement: 'Museu do Origami.', marinaHours: 'Consulte a ANP para acesso aos píeres.', marinaAdmission: 'A ANP publica tarifas e serviços para embarcações.', exterior: 'Vista pela via pública.',
     eventHours: 'Confira o horário no programa de visitas e atividades.', bullringManagement: 'A Intendencia de Colonia liderou a recuperação da Praça de Touros.',
     siteAccess: 'Confira as informações do centro de visitantes antes de sair.', siteManagement: 'O Ministério do Turismo e a Intendencia de Colonia coordenam a renovação interpretativa com o Município de Carmelo e entidades de patrimônio.', stayRegional: 'Para visitar cedo, hospede-se na região e reduza o deslocamento no dia.',
     churchHours: 'Consulte a paróquia sobre os horários da igreja.', churchAdmission: 'Consulte a paróquia sobre o acesso ao interior.', churchManagement: 'Paróquia do Santíssimo Sacramento, Diocese de Mercedes.', parkHours: 'Quinta a domingo, visitas guiadas às 10h e às 14h30 com reserva.', parkAdmission: 'A Presidência informa 50 UYU em dinheiro por pessoa.', parkManagement: 'Presidência da República Oriental do Uruguai.', sportManagement: 'Diretoria de Esportes da Intendencia de Colonia.',

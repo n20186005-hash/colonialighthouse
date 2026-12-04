@@ -22,6 +22,9 @@ const publicSpace = ['street', 'waterfront', 'regional-public'].includes(place.v
 const schedule = museumDays[lang];
 const hours = publicSpace ? copy.publicAccess
   : place.visit === 'church' ? copy.churchHours
+  : place.visit === 'origami' ? copy.origamiHours
+  : place.visit === 'marina' ? copy.marinaHours
+  : place.visit === 'exterior' ? copy.exterior
   : place.visit === 'park' ? copy.parkHours
   : place.visit === 'sport' || place.visit === 'bullring' ? copy.eventHours
   : place.visit === 'events' ? copy.culturalHours
@@ -32,12 +35,17 @@ const hours = publicSpace ? copy.publicAccess
 const admission = isMuseum ? copy.pass : publicSpace ? copy.free
   : place.visit === 'park' ? copy.parkAdmission
   : place.visit === 'church' ? copy.churchAdmission
+  : place.visit === 'origami' ? copy.origamiAdmission
+  : place.visit === 'marina' ? copy.marinaAdmission
+  : place.visit === 'exterior' ? copy.exterior
   : place.visit === 'heritage-site' ? copy.siteAccess : copy.culturalAdmission;
 const management = isMuseum ? copy.museumManagement
   : place.visit === 'park' ? copy.parkManagement
   : place.visit === 'sport' ? copy.sportManagement
   : place.visit === 'bullring' ? copy.bullringManagement
   : place.visit === 'church' ? copy.churchManagement
+  : place.visit === 'origami' ? copy.origamiManagement
+  : place.visit === 'marina' ? 'Administración Nacional de Puertos (ANP)'
   : place.visit === 'events' ? copy.culturalManagement
   : place.visit === 'heritage-site' ? copy.siteManagement
   : place.visit === 'street' ? copy.cityManagement : undefined;
